@@ -1,0 +1,79 @@
+[
+  {
+    "id": "1787846532252-850hsh4s",
+    "sender_id": "1787846515128wk6qqc",
+    "receiver_id": "178784573604939tjut",
+    "text": "سلام",
+    "time": "۱۹:۳۲",
+    "created_at": "2026-08-27T16:02:12.322Z",
+    "delivered": true,
+    "read": true
+  },
+  {
+    "id": "f6b2b7d1-a1c8-4b8c-82f4-29d80f169ba6",
+    "sender_id": "178784573604939tjut",
+    "receiver_id": "1787846515128wk6qqc",
+    "text": "ChatGPT Image Aug 13, 2026, 09_34_06 PM.png",
+    "message_type": "file",
+    "file_name": "ChatGPT Image Aug 13, 2026, 09_34_06 PM.png",
+    "file_type": "image/png",
+    "file_size": 1265233,
+    "file_url": "/uploads/1035b973d34a4dfaa96b6f2f5125fbc3_ChatGPT Image Aug 13, 2026, 09_34_06 PM.png",
+    "time": "20:33",
+    "created_at": "2026-08-27T17:03:05.271391+00:00",
+    "delivered": false,
+    "read": false
+  },
+  {
+    "id": "b6d1d5e8-f560-4f84-95b9-18b29c485271",
+    "sender_id": "178784573604939tjut",
+    "receiver_id": "1787846515128wk6qqc",
+    "text": "سلام",
+    "message_type": "text",
+    "time": "۲۲:۰۳",
+    "created_at": "2026-08-27T18:33:54.329Z",
+    "delivered": false,
+    "read": false
+  },
+  {
+    "id": "115063dc-944d-49ad-a1e4-4ef613623e6e",
+    "sender_id": "178784573604939tjut",
+    "receiver_id": "1787846515128wk6qqc",
+    "text": "س",
+    "message_type": "text",
+    "time": "۱۱:۵۰",
+    "created_at": "2026-08-28T08:20:07.842Z",
+    "delivered": false,
+    "read": false
+  },
+  {
+    "id": "d4c63b8b-20f9-4ebd-963a-bc18164d7303",
+    "sender_id": "178784573604939tjut",
+    "receiver_id": "1787846515128wk6qqc",
+    "text": "voice_1787907117439.webm",
+    "message_type": "file",
+    "file_name": "voice_1787907117439.webm",
+    "file_type": "audio/webm",
+    "file_size": 34674,
+    "file_url": "/uploads/7e0932968f8146ceab1b866e55681ce7.webm",
+    "time": "12:21",
+    "created_at": "2026-08-28T08:51:57.496220+00:00",
+    "delivered": false,
+    "read": false
+  },
+  {
+    "id": "5085bf1d-c624-48fe-983a-706b4006ce54",
+    "sender_id": "178784573604939tjut",
+    "receiver_id": "1787846515128wk6qqc",
+    "text": "voice_1787907182368.webm",
+    "message_type": "file",
+    "file_name": "voice_1787907182368.webm",
+    "file_type": "audio/webm",
+    "file_size": 757951,
+    "file_url": "/uploads/259c2570ed184e1491b480fd77a4706a.webm",
+    "time": "12:23",
+    "created_at": "2026-08-28T08:53:02.428374+00:00",
+    "delivered": false,
+    "read": false
+  }
+]

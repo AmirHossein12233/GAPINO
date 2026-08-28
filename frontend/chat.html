@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#527bc7"
+    >
+
+    <title>GAPINO</title>
+
+    <link
+        rel="stylesheet"
+        href="/frontend/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="current-user">
+
+                <div
+                    id="currentUserAvatar"
+                    class="current-user-avatar"
+                >
+                    👤
+                </div>
+
+                <div class="current-user-info">
+
+                    <div
+                        id="currentUserName"
+                        class="current-user-name"
+                    >
+                        کاربر
+                    </div>
+
+                    <div
+                        id="currentUserUsername"
+                        class="current-user-username"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button
+                id="profileButton"
+                class="profile-button"
+                type="button"
+                title="پروفایل"
+            >
+                👤
+            </button>
+
+        </div>
+
+
+        <!-- وضعیت اتصال -->
+
+        <div
+            id="connectionStatus"
+            class="connection-status"
+        >
+            در حال اتصال...
+        </div>
+
+
+        <!-- جستجوی کاربران -->
+
+        <div class="search-box">
+
+            <input
+                id="searchInput"
+                class="search-input"
+                type="text"
+                placeholder="جستجوی کاربر..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <!-- عنوان کاربران -->
+
+        <div class="users-title">
+
+            <span>👥</span>
+
+            <span>کاربران</span>
+
+        </div>
+
+
+        <!-- لیست کاربران -->
+
+        <div
+            id="usersList"
+            class="users-list"
+        >
+
+            <div class="loading-users">
+                در حال دریافت کاربران...
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CHAT
+    ====================================================== -->
+
+    <main class="chat-area">
+
+        <header class="chat-header">
+
+            <button
+                id="backToUsers"
+                class="back-to-users"
+                type="button"
+                title="بازگشت"
+            >
+                ←
+            </button>
+
+
+            <div
+                id="chatUserAvatar"
+                class="chat-user-avatar"
+            >
+                👤
+            </div>
+
+
+            <div class="chat-user-info">
+
+                <div
+                    id="chatUserName"
+                    class="chat-user-name"
+                >
+                    خوش آمدید 👋
+                </div>
+
+                <div
+                    id="chatUserUsername"
+                    class="chat-user-username"
+                >
+                    برای شروع گفتگو یک کاربر را انتخاب کنید.
+                </div>
+
+            </div>
+
+
+            <div class="chat-header-actions">
+
+                <button
+                    id="chatUserProfileButton"
+                    type="button"
+                    title="پروفایل کاربر"
+                >
+                    👤
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- پیام‌ها -->
+
+        <section
+            id="messages"
+            class="messages"
+        >
+
+            <div class="empty-chat">
+
+                <div class="empty-chat-icon">
+                    💬
+                </div>
+
+                <h2>
+                    به GAPINO خوش آمدید 👋
+                </h2>
+
+                <p>
+                    برای شروع گفتگو یک کاربر را انتخاب کنید.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- تایپ -->
+
+        <div
+            id="typingIndicator"
+            class="typing-indicator"
+        >
+            در حال تایپ...
+        </div>
+
+
+        <!-- فرم پیام -->
+
+        <form
+            id="messageForm"
+            class="message-form"
+        >
+
+            <button
+                id="attachmentBtn"
+                class="attachment-btn"
+                type="button"
+                title="ارسال فایل"
+            >
+                📎
+            </button>
+
+
+            <!--
+                accept عمداً حذف شده.
+                فایل‌های صوتی هم قابل انتخاب هستند.
+            -->
+
+            <input
+                id="fileInput"
+                type="file"
+                hidden
+            >
+
+
+            <textarea
+                id="messageInput"
+                class="message-input"
+                rows="1"
+                placeholder="پیام خود را بنویسید..."
+                autocomplete="off"
+            ></textarea>
+
+
+            <button
+                id="gapinoVoiceButton"
+                class="gapino-voice-button"
+                type="button"
+                title="ضبط ویس"
+                aria-label="ضبط ویس"
+            >
+                🎤
+            </button>
+
+
+            <span
+                id="gapinoVoiceStatus"
+                class="gapino-voice-status"
+            >
+                ویس
+            </span>
+
+
+            <button
+                id="sendMessageBtn"
+                class="send-message-btn"
+                type="submit"
+                title="ارسال پیام"
+            >
+                ➤
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     NOTIFICATION
+========================================================== -->
+
+<div
+    id="messageNotification"
+    class="message-notification"
+    style="display:none;"
+>
+    پیام جدید
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================== -->
+
+<div
+    id="gapinoToast"
+    class="gapino-toast"
+>
+</div>
+
+
+<!-- =========================================================
+     PROFILE MODAL
+========================================================== -->
+
+<div
+    id="profileModal"
+    class="modal"
+    style="display:none;"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 class="modal-title">
+                👤 پروفایل من
+            </h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="profile-avatar-box">
+
+            <div
+                id="profileLargeAvatar"
+                class="profile-large-avatar"
+            >
+                👤
+            </div>
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <div
+                id="profileName"
+                class="profile-name"
+            >
+                کاربر
+            </div>
+
+            <div
+                id="profileUsername"
+                class="profile-username"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    نام
+                </span>
+
+                <strong
+                    id="profileDetailName"
+                    class="profile-detail-value"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    نام کاربری
+                </span>
+
+                <strong
+                    id="profileDetailUsername"
+                    class="profile-detail-value"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    شناسه کاربر
+                </span>
+
+                <strong
+                    id="profileUserId"
+                    class="profile-detail-value"
+                >
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    وضعیت
+                </span>
+
+                <strong
+                    id="profileDetailStatus"
+                    class="profile-detail-value"
+                >
+                    آنلاین
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                id="editProfileButton"
+                class="btn btn-primary"
+                type="button"
+            >
+                ✏️ ویرایش پروفایل
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     EDIT PROFILE MODAL
+========================================================== -->
+
+<div
+    id="editProfileModal"
+    class="modal"
+    style="display:none;"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 class="modal-title">
+                ✏️ ویرایش پروفایل
+            </h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="edit-profile-avatar-box">
+
+            <div
+                id="editProfileAvatar"
+                class="edit-profile-avatar"
+            >
+                👤
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="editFullName">
+                نام
+            </label>
+
+            <input
+                id="editFullName"
+                type="text"
+                placeholder="نام خود را وارد کنید"
+                autocomplete="name"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="editUsername">
+                نام کاربری
+            </label>
+
+            <input
+                id="editUsername"
+                type="text"
+                placeholder="نام کاربری"
+                autocomplete="username"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="editStatus">
+                وضعیت
+            </label>
+
+            <select
+                id="editStatus"
+            >
+
+                <option value="آنلاین">
+                    🟢 آنلاین
+                </option>
+
+                <option value="مشغول">
+                    🔴 مشغول
+                </option>
+
+                <option value="غیرفعال">
+                    🟡 غیرفعال
+                </option>
+
+                <option value="نامرئی">
+                    ⚪ نامرئی
+                </option>
+
+                <option value="آفلاین">
+                    ⚫ آفلاین
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="editAvatar">
+                عکس پروفایل
+            </label>
+
+            <div class="avatar-upload">
+
+                <input
+                    id="editAvatar"
+                    type="file"
+                    accept="image/*"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                id="saveProfile"
+                class="btn btn-primary"
+                type="button"
+            >
+                💾 ذخیره اطلاعات
+            </button>
+
+
+            <button
+                id="cancelProfileEdit"
+                class="btn btn-secondary"
+                type="button"
+            >
+                انصراف
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     OTHER USER PROFILE
+========================================================== -->
+
+<div
+    id="otherUserProfileModal"
+    class="modal"
+    style="display:none;"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 class="modal-title">
+                👤 پروفایل کاربر
+            </h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="profile-avatar-box">
+
+            <div
+                id="otherUserAvatar"
+                class="profile-large-avatar"
+            >
+                👤
+            </div>
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <div
+                id="otherUserName"
+                class="profile-name"
+            >
+                کاربر
+            </div>
+
+            <div
+                id="otherUserUsername"
+                class="profile-username"
+            >
+                -
+            </div>
+
+        </div>
+
+
+        <div class="profile-details">
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    وضعیت
+                </span>
+
+                <strong
+                    id="otherUserStatus"
+                    class="profile-detail-value"
+                >
+                    آفلاین
+                </strong>
+
+            </div>
+
+
+            <div class="profile-detail">
+
+                <span class="profile-detail-label">
+                    شناسه کاربر
+                </span>
+
+                <strong
+                    id="otherUserId"
+                    class="profile-detail-value"
+                >
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     FILE PREVIEW
+========================================================== -->
+
+<div
+    id="filePreviewModal"
+    class="modal"
+    style="display:none;"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 class="modal-title">
+                📎 پیش‌نمایش فایل
+            </h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="filePreview"
+            class="file-preview"
+        >
+        </div>
+
+
+        <div
+            id="fileName"
+            class="file-preview-name"
+        >
+            -
+        </div>
+
+
+        <div
+            id="fileSize"
+            class="file-preview-size"
+        >
+            -
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                id="sendFile"
+                class="btn btn-primary"
+                type="button"
+            >
+                📤 ارسال فایل
+            </button>
+
+            <button
+                id="cancelFile"
+                class="btn btn-secondary"
+                type="button"
+            >
+                لغو
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="/frontend/chat.js"
+></script>
+
+</body>
+
+</html>
